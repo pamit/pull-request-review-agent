@@ -16,6 +16,8 @@ export async function getPullDiff(owner, repo, pullNumber) {
 
   const response = await fetch(BASE_URL + path, {
     headers: {
+      'X-GitHub-Api-Version': '2026-03-10',
+      'User-Agent': 'github-pull-request-review-agent',
       'Authorization': `Bearer ${GITHUB_TOKEN}`,
       'Accept': 'application/vnd.github.v3.diff',
     },
@@ -24,6 +26,7 @@ export async function getPullDiff(owner, repo, pullNumber) {
   console.log(`Pull diff response: ${response.statusText}`);
 
   if (!response.ok) {
+    console.log(await response.text());
     throw new Error(`Failed to get pull diff: ${response.statusText}`);
   }
 

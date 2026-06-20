@@ -21,7 +21,7 @@ export function formatReview(review) {
 
   const approvalStatus = review.approved ? "✅ **Approved**" : "❌ **Changes Requested**";
 
-  return `## 🤖 AI Pull Request Review
+  return `## 🤖 AI Pull Request Review ${review.model}
 
 **Summary:** ${review.summary || "No summary provided."}
 **Status:** ${approvalStatus}

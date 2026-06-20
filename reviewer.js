@@ -11,7 +11,7 @@ const GOOGLE_AI_API_KEY = process.env.GOOGLE_API_KEY;
 const OLLAMA_URL = 'http://localhost:11434/api/chat';
 
 export async function reviewPullDiff(diff) {
-  const response = await reviewWithOllama(diff);
+  const response = await reviewWithAnthropic(diff);
   console.log("AI response received");
   return response;
 }
@@ -103,11 +103,15 @@ async function reviewWithOllama(diff) {
 }
 
 async function reviewWithAnthropic(diff) {
+  console.log(`Calling Anthropic for pull request review...`);
+
   const response = await fetch(ANTRHROPIC_URL, {
     method: "POST",
     headers: {
+      "User-Agent": "github-pull-request-review-agent",
       "Content-Type": "application/json",
-      "Authorization": `Bearer ${ANTHROPIC_API_KEY}`
+      "anthropic-version": "2023-06-01",
+      "x-api-key": ANTHROPIC_API_KEY
     },
     body: JSON.stringify({
       model: "claude-sonnet-4-6",
