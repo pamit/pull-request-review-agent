@@ -41,3 +41,8 @@ Posting review for OWNER/REPO#XX
 Review response: OK
 Successfully posted review for pull request XX
 ```
+
+## Sample review
+
+https://github.com/pamit/rails-graphql-react-blog/pull/54
+
